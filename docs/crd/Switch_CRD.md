@@ -1,0 +1,184 @@
+---
+id: switch
+name: Switch
+version: 0.1.0
+format: 2
+lifecycle: requested
+tier: core
+composition: basic
+category: forms
+status:
+  requirements: in_progress
+  design_specs: not_started
+  implementation: not_started
+  docs_guidance: in_progress
+figma:
+docs_site:
+related_crds:
+  dependency: []
+  precedent: []
+last_updated: 2026-12-04
+---
+
+# CRD: Switch
+
+---
+
+# 1 · Requirements
+
+## Purpose
+
+Turns one setting on or off, and the change applies straight away, with no Save button.
+
+## Scope
+
+**In scope:**
+
+- One switch, with or without a visible label
+- Settings lists
+- Table rows and card headers, where the row or card names the setting
+
+**Out of scope:**
+
+- An option submitted later with a form: Checkbox
+- One choice from a set: Radio
+- Telling the person a save failed: Toast
+
+## Anatomy
+
+- **Track**: the pill-shaped body that shows the value
+- **Thumb**: the circle inside the track that sits at one end for off and the other for on
+- **Label**: the text before the track. Optional
+
+## Functional requirements
+
+* F1: A switch holds one of two values: off or on.
+* F2: Activating an off switch turns it on.
+* F3: Activating an on switch turns it off.
+* F4: The value changes on activation, without waiting for the consumer to confirm it.
+* F5: The label sits before the track.
+* F6: The label takes the width the track doesn't use, so the track sits at the end of the
+  switch.
+* F7: A long label wraps. It never truncates.
+* F8: When the label wraps, the track aligns with its first line.
+* F9: The person can't change a disabled switch's value.
+
+## States
+
+* S1: Every state exists for each value: off and on.
+* S2: Default: at rest.
+* S3: Hover: the pointer is over the track, the label or the gap between them.
+* S4: Pressed: the pointer is held down on the track, the label or the gap between them.
+* S5: Focus: the switch has keyboard focus.
+* S6: Disabled (F9).
+
+## Behaviour
+
+* B1: Clicking the track, the label or the gap between them toggles the value.
+* B2: On a value change, the thumb slides to the other end of the track, and the track's colour
+  changes with it.
+* B3: Under reduced motion, a value change jumps straight to the end state.
+
+## Content
+
+## Accessibility
+
+* A1: The switch has `role="switch"`, with `aria-checked="true"` when on and `"false"` when
+  off, so it's announced as on or off.
+* A2: The track and thumb are decorative and hidden from assistive technology.
+
+## Integration
+
+**Composition rules:**
+
+**Children:** none.
+
+**Used in:** settings lists, table rows, card headers
+
+## Ruled out
+
+- A mixed value: a setting is either on or off. A partly-selected parent is Checkbox's job.
+- The label after the track: reading the setting before the switch is the settings-list
+  pattern, and it keeps Switch and Checkbox apart.
+- Label side as a property: doubles the variants and invites both on one screen.
+- The track right beside the label: tracks zig-zag down a list.
+- On/Off text beside the track: the thumb's position already shows the state without colour,
+  and it adds strings to translate.
+- An icon in the thumb: the thumb's position is already enough; an amendment can add it.
+- A second size: web only, and no evidenced need yet.
+- An error state: the change applies at once, so there's no submit to fail.
+- A pending or saving state: the consumer owns saving (F4).
+- Read-only: native inputs ignore `readonly`. Show the value as text instead.
+- A track-only, or track-and-label, click target: a smaller target, or a dead gap in the middle
+  of the row.
+- Enter toggling the switch: Space is the native control's key, and Enter stays free to submit
+  a form.
+- Truncating the label: it would hide what the setting does.
+- The track centred on a wrapped label: it drifts away from the words it controls.
+- Fading under reduced motion: a jump matches Checkbox and needs nothing extra designed.
+
+## Open questions
+
+| Question | Owner | By | Status |
+|---|---|---|---|
+| Does a description under the label belong to Switch, or to a Field around it? | Designer | Before design starts | Open |
+| Does the thumb need a token of its own, or does an existing one do the job? | Designer | During design | Open |
+
+## Notes
+
+Precedent: the [Checkbox CRD](https://github.com/masofon/pluto-ds/blob/main/docs/crd/Checkbox_CRD.md),
+in the starter's example repo.
+
+---
+
+# 2 · Design specifications
+
+## Properties in Figma
+
+| Property | Type | Default | Options | Description |
+|---|---|---|---|---|
+
+## Design decisions
+
+* 2026-12-04: The label is optional (Anatomy), so a switch can sit in a table row or card
+  header that names the setting. Follows Checkbox.
+* 2026-12-04: B1 makes the whole row the target, like Checkbox's, accepting that a stray click
+  changes a setting.
+* 2026-12-04: F4, so it feels fast; saving and failure belong to the consumer (atom versus
+  consumer).
+
+---
+
+# 3 · Implementation
+
+## Implementation decisions
+
+## Dev notes & deviations
+
+---
+
+# 4 · Documentation guidance
+
+## Usage
+
+**When to use:**
+
+- A setting that applies straight away, with no Save button
+- Turning a feature or preference on or off in a settings list, a table row or a card header
+
+**When not to use:**
+
+- The choice is submitted later with a form: use Checkbox
+- Only one option from a set: use Radio
+- The person can see the setting but never change it: show the value as text
+
+**Patterns:**
+
+**Content:**
+
+## Gotchas
+
+- If saving fails, switch it back and say so in a Toast. The switch never reverts itself (F4),
+  so it would show a value that wasn't saved.
+- A switch without a visible label still needs an accessible name. Without one, a screen
+  reader announces only "switch, off".
