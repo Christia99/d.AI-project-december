@@ -126,6 +126,15 @@ Each rule, and the question it raises for every new component.
 - **Icon and label rows centre on the cross axis.**
 - **Interactive targets are at least 24×24** (`docs/design/accessibility.md`).
 
+## About the designer
+
+| | |
+|---|---|
+| Role | Student or career changer, new to design system work |
+| Designs for | Web |
+| First component | Switch (`tier: core`, `composition: basic`) |
+| Challenge style | Gently, with each idea explained and an example before the question. Still ask for reasons |
+
 ---
 
 # Part 2 · Working in Figma
