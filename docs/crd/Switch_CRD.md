@@ -1,7 +1,7 @@
 ---
 id: switch
 name: Switch
-version: 0.4.0
+version: 0.4.1
 format: 2
 lifecycle: active
 tier: core
@@ -10,7 +10,7 @@ category: forms
 status:
   requirements: complete
   design_specs: complete
-  implementation: not_started
+  implementation: in_progress
   docs_guidance: complete
 figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2010-505
 docs_site:
@@ -173,7 +173,18 @@ layer inside an instance. B2's slide is built in code.
 
 ## Implementation decisions
 
+* 2026-12-04: A native checkbox input with `role="switch"`, inside a `label`: the browser gives
+  B1's whole-row target, Space to toggle and the announced state, with no JavaScript.
+* 2026-12-04: Plain HTML and CSS, no framework: the repo has no app or build tooling yet.
+* 2026-12-04: Motion timing and easing come from the Figma motion frames' keyframes; the thumb
+  slides per B2, though Figma shows a crossfade (Notes).
+
 ## Dev notes & deviations
+
+* A1: the switch sets `role="switch"` but no `aria-checked` attribute. The native checked state
+  is exposed as on or off instead, and ARIA in HTML forbids `aria-checked` on a checkbox input.
+  Flagged to the designer: A1's wording needs updating.
+* S3–S5 (hover, pressed, focus) can't be triggered in an automated test page: checked by eye.
 
 ---
 

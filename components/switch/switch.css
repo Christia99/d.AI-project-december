@@ -1,0 +1,141 @@
+/* Switch. CRD: docs/crd/Switch_CRD.md · Figma: forms/switch
+   Needs tokens/tokens.css. Statement IDs in comments point at the CRD. */
+
+.ds-switch {
+  /* F5, F6: label first, filling the width the track doesn't use */
+  display: flex;
+  width: 100%;
+  align-items: flex-start; /* F8: track level with the label's first line */
+  gap: var(--spacing-md);
+  cursor: pointer;
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  /* Body md text style: fixed numbers, not variables (design foundations § Text styles) */
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-base-neutral-default);
+}
+
+/* Label off: the switch hugs the track */
+.ds-switch:not(:has(.ds-switch__label)) {
+  display: inline-flex;
+  width: auto;
+}
+
+.ds-switch__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere; /* F7: wraps, never truncates */
+}
+
+/* Track: the native checkbox, restyled */
+.ds-switch__input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--size-xl);
+  block-size: var(--size-md);
+  margin: 0;
+  border: var(--border-width-default) solid var(--control-base-unchecked-default-border);
+  border-radius: var(--radius-full);
+  background: var(--control-base-unchecked-default-background);
+  cursor: inherit;
+  transition: background-color 200ms ease-out, border-color 200ms ease-out; /* B2 */
+}
+
+/* Thumb */
+.ds-switch__input::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--spacing-3xs) - var(--border-width-default));
+  inset-inline-start: calc(var(--spacing-3xs) - var(--border-width-default));
+  inline-size: var(--size-sm);
+  block-size: var(--size-sm);
+  border-radius: var(--radius-full);
+  background: var(--control-base-unchecked-default-ink);
+  box-shadow: 0 1px 2px var(--shadow-sm); /* Elevation sm */
+  transition: transform 200ms ease-out, background-color 200ms ease-out; /* B2 */
+}
+
+/* On (F1): thumb at the end, on colours. The border takes the track colour, as Figma has none. */
+.ds-switch__input:checked {
+  border-color: var(--control-base-checked-default-background);
+  background: var(--control-base-checked-default-background);
+}
+.ds-switch__input:checked::before {
+  background: var(--control-base-checked-default-ink);
+  transform: translateX(calc(var(--size-xl) - var(--size-sm) - 2 * var(--spacing-3xs)));
+}
+.ds-switch__input:checked:dir(rtl)::before {
+  transform: translateX(calc(-1 * (var(--size-xl) - var(--size-sm) - 2 * var(--spacing-3xs))));
+}
+
+/* S3 Hover: pointer anywhere on the switch */
+.ds-switch:hover .ds-switch__input:not(:disabled) {
+  border-color: var(--control-base-unchecked-hover-border);
+  background: var(--control-base-unchecked-hover-background);
+}
+.ds-switch:hover .ds-switch__input:not(:disabled)::before {
+  background: var(--control-base-unchecked-hover-ink);
+}
+.ds-switch:hover .ds-switch__input:not(:disabled):checked {
+  border-color: var(--control-base-checked-hover-background);
+  background: var(--control-base-checked-hover-background);
+}
+.ds-switch:hover .ds-switch__input:not(:disabled):checked::before {
+  background: var(--control-base-checked-hover-ink);
+}
+
+/* S4 Pressed */
+.ds-switch:active .ds-switch__input:not(:disabled) {
+  border-color: var(--control-base-unchecked-pressed-border);
+  background: var(--control-base-unchecked-pressed-background);
+}
+.ds-switch:active .ds-switch__input:not(:disabled)::before {
+  background: var(--control-base-unchecked-pressed-ink);
+}
+.ds-switch:active .ds-switch__input:not(:disabled):checked {
+  border-color: var(--control-base-checked-pressed-background);
+  background: var(--control-base-checked-pressed-background);
+}
+.ds-switch:active .ds-switch__input:not(:disabled):checked::before {
+  background: var(--control-base-checked-pressed-ink);
+}
+
+/* S5 Focus: the Focus ring effect style, keyboard only */
+.ds-switch__input:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--state-focus-offset) var(--background-structure-base-neutral-default),
+    0 0 0 calc(var(--state-focus-offset) + var(--state-focus-width)) var(--state-focus-color);
+}
+
+/* S6 Disabled (F9) */
+.ds-switch:has(.ds-switch__input:disabled) {
+  cursor: not-allowed;
+  color: var(--ink-base-neutral-subtle);
+}
+.ds-switch__input:disabled {
+  border-color: var(--control-base-unchecked-disabled-border);
+  background: var(--control-base-unchecked-disabled-background);
+}
+.ds-switch__input:disabled::before {
+  background: var(--control-base-unchecked-disabled-ink);
+  box-shadow: none;
+}
+.ds-switch__input:disabled:checked {
+  border-color: var(--control-base-checked-disabled-background);
+  background: var(--control-base-checked-disabled-background);
+}
+.ds-switch__input:disabled:checked::before {
+  background: var(--control-base-checked-disabled-ink);
+}
+
+/* B3: reduced motion jumps straight to the end state */
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch__input,
+  .ds-switch__input::before {
+    transition: none;
+  }
+}

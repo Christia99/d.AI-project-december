@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Switch tests</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="switch.css">
+  <style>body { font-family: system-ui, sans-serif; } .pass { color: #265332; } .fail { color: #7f2a1d; font-weight: 600; }</style>
+</head>
+<body>
+  <!-- Open in a browser to run. Each test name starts with the CRD statement it checks. -->
+  <div id="fixtures" style="inline-size: 400px;">
+    <label class="ds-switch" id="sw"><span class="ds-switch__label">Wi-Fi</span><input class="ds-switch__input" type="checkbox" role="switch"></label>
+    <label class="ds-switch" id="sw-on"><span class="ds-switch__label">Bluetooth</span><input class="ds-switch__input" type="checkbox" role="switch" checked></label>
+    <label class="ds-switch" id="sw-dis"><span class="ds-switch__label">Hotspot</span><input class="ds-switch__input" type="checkbox" role="switch" disabled></label>
+    <label class="ds-switch" id="sw-dis-on"><span class="ds-switch__label">Location</span><input class="ds-switch__input" type="checkbox" role="switch" checked disabled></label>
+    <div style="inline-size: 200px;"><label class="ds-switch" id="sw-long"><span class="ds-switch__label">Send me a weekly summary of activity on the projects I follow</span><input class="ds-switch__input" type="checkbox" role="switch"></label></div>
+    <div data-theme="dark"><label class="ds-switch" id="sw-dark"><span class="ds-switch__label">Dark</span><input class="ds-switch__input" type="checkbox" role="switch" checked></label></div>
+  </div>
+  <h1>Switch tests</h1>
+  <ul id="list"></ul>
+  <pre id="results"></pre>
+  <script>
+    const results = [];
+    const test = (name, fn) => { let ok = false, note = ''; try { const r = fn(); ok = r === true; if (!ok) note = String(r); } catch (e) { note = e.message; } results.push({ name, ok, note }); };
+    const $ = (id) => document.getElementById(id);
+    const input = (id) => $(id).querySelector('input');
+    const label = (id) => $(id).querySelector('.ds-switch__label');
+    const css = (el, p, pseudo) => getComputedStyle(el, pseudo).getPropertyValue(p).trim();
+    const token = (name, el = document.documentElement) => getComputedStyle(el).getPropertyValue('--' + name).trim();
+    const sameColor = (a, b) => { const c = document.createElement('i'); document.body.append(c); c.style.color = a; const x = getComputedStyle(c).color; c.style.color = b; const y = getComputedStyle(c).color; c.remove(); return x === y || `${x} ≠ ${y}`; };
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    test('F1: holds one of two values, off or on', () => input('sw').type === 'checkbox' && input('sw').checked === false && input('sw-on').checked === true);
+    test('F2: activating an off switch turns it on', () => { const i = input('sw'); i.checked = false; i.click(); const r = i.checked === true; i.checked = false; return r; });
+    test('F3: activating an on switch turns it off', () => { const i = input('sw-on'); i.click(); const r = i.checked === false; i.checked = true; return r; });
+    test('F4: the value changes on activation, without waiting', () => { const i = input('sw'); i.checked = false; let seen; i.addEventListener('change', () => { seen = i.checked; }, { once: true }); i.click(); const r = seen === true && i.checked === true; i.checked = false; return r || `seen ${seen}`; });
+    test('F5: the label sits before the track', () => { const l = label('sw').getBoundingClientRect(), t = input('sw').getBoundingClientRect(); return (label('sw').compareDocumentPosition(input('sw')) & Node.DOCUMENT_POSITION_FOLLOWING) && l.right <= t.left || `label ${l.right}, track ${t.left}`; });
+    test('F6: the label takes the spare width; the track sits at the end', () => { const s = $('sw').getBoundingClientRect(), t = input('sw').getBoundingClientRect(); return Math.abs(s.right - t.right) < 0.5 && s.width === 400 || `switch right ${s.right}, track right ${t.right}`; });
+    test('F7: a long label wraps and never truncates', () => { const l = label('sw-long'); return l.getBoundingClientRect().height > 24 && css(l, 'text-overflow') !== 'ellipsis' && css(l, 'white-space') === 'normal' && l.scrollWidth <= l.clientWidth || `height ${l.getBoundingClientRect().height}`; });
+    test('F8: a wrapped label keeps the track level with its first line', () => Math.abs(label('sw-long').getBoundingClientRect().top - input('sw-long').getBoundingClientRect().top) < 0.5);
+    test('F9: the person can\'t change a disabled switch', () => { const i = input('sw-dis'); i.click(); label('sw-dis').click(); return i.checked === false; });
+    test('S1, S2: default colours for off and on match the tokens', () => [
+        sameColor(css(input('sw'), 'background-color'), token('control-base-unchecked-default-background')),
+        sameColor(css(input('sw'), 'border-top-color'), token('control-base-unchecked-default-border')),
+        sameColor(css(input('sw'), 'background-color', '::before'), token('control-base-unchecked-default-ink')),
+        sameColor(css(input('sw-on'), 'background-color'), token('control-base-checked-default-background')),
+        sameColor(css(input('sw-on'), 'background-color', '::before'), token('control-base-checked-default-ink')),
+      ].find(r => r !== true) ?? true);
+    test('S6: disabled colours for off and on match the tokens, and the label is subtle', () => [
+        sameColor(css(input('sw-dis'), 'background-color'), token('control-base-unchecked-disabled-background')),
+        sameColor(css(input('sw-dis'), 'background-color', '::before'), token('control-base-unchecked-disabled-ink')),
+        sameColor(css(input('sw-dis-on'), 'background-color'), token('control-base-checked-disabled-background')),
+        sameColor(css(input('sw-dis-on'), 'background-color', '::before'), token('control-base-checked-disabled-ink')),
+        sameColor(css($('sw-dis'), 'color'), token('ink-base-neutral-subtle')),
+      ].find(r => r !== true) ?? true);
+    test('Dark: an on switch takes the Dark tokens', () => sameColor(css(input('sw-dark'), 'background-color'), token('control-base-checked-default-background', $('sw-dark'))) === true && token('control-base-checked-default-background', $('sw-dark')) !== token('control-base-checked-default-background') || 'dark token not applied');
+    test('B1: clicking the label toggles the value', () => { const i = input('sw'); i.checked = false; label('sw').click(); const r = i.checked; i.checked = false; return r; });
+    test('B1: clicking the gap between label and track toggles the value', () => { const i = input('sw'); i.checked = false; const t = i.getBoundingClientRect(); const el = document.elementFromPoint(t.left - 4, t.top + t.height / 2); if (el !== $('sw')) return `point hit ${el && el.className}`; el.click(); const r = i.checked; i.checked = false; return r; });
+    test('B2: the thumb moves to the other end when on', () => { const off = new DOMMatrix(css(input('sw'), 'transform', '::before')).m41, on = new DOMMatrix(css(input('sw-on'), 'transform', '::before')).m41; return off === 0 && on === 16 || `off ${off}, on ${on}`; });
+    test('B2: the thumb and track colour animate', () => reduced ? 'skipped: reduced motion is on' : (css(input('sw'), 'transition-property', '::before').includes('transform') && css(input('sw'), 'transition-property').includes('background-color') && parseFloat(css(input('sw'), 'transition-duration', '::before')) > 0));
+    test('B3: under reduced motion, a change jumps straight to the end', () => !reduced ? 'skipped: reduced motion is off' : (css(input('sw'), 'transition-duration', '::before').split(',').every(d => parseFloat(d) === 0) && css(input('sw'), 'transition-duration').split(',').every(d => parseFloat(d) === 0)));
+    test('A1: role="switch", with the checked state left to the native input', () => input('sw').getAttribute('role') === 'switch' && !input('sw').hasAttribute('aria-checked'));
+    test('A2: the track and thumb add nothing to the accessibility tree', () => $('sw').children.length === 2 && css(input('sw'), 'content', '::before') === '""');
+    test('Target size: the track is at least 24 × 24', () => { const t = input('sw').getBoundingClientRect(); return t.height >= 24 && t.width >= 24 || `${t.width} × ${t.height}`; });
+
+    const list = $('list');
+    for (const r of results) { const li = document.createElement('li'); li.className = r.ok ? 'pass' : (r.note.startsWith('skipped') ? '' : 'fail'); li.textContent = `${r.ok ? 'PASS' : r.note.startsWith('skipped') ? 'SKIP' : 'FAIL'} ${r.name}${r.note && !r.ok ? ' (' + r.note + ')' : ''}`; list.append(li); }
+    $('results').textContent = JSON.stringify(results);
+  </script>
+</body>
+</html>

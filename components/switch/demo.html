@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switch demo</title>
+  <link rel="stylesheet" href="../../tokens/tokens.css">
+  <link rel="stylesheet" href="switch.css">
+  <style>
+    body { margin: 0; padding: var(--spacing-4xl); background: var(--background-surface-base); font-family: var(--font-family-body); color: var(--ink-base-neutral-default); }
+    .panels { display: flex; flex-wrap: wrap; gap: var(--spacing-xl); }
+    .panel { display: flex; flex-direction: column; gap: var(--spacing-md); inline-size: 360px; padding: var(--spacing-xl); border-radius: var(--radius-md); background: var(--background-structure-base-neutral-default); }
+    h2 { margin: 0; font-size: 14px; line-height: 20px; font-weight: var(--font-weight-medium); color: var(--ink-base-neutral-subtle); }
+    .row { display: flex; align-items: center; gap: var(--spacing-md); padding-block: var(--spacing-sm); border-block-end: var(--border-width-default) solid var(--border-base-neutral-default); }
+    .row span { flex: 1; font-size: 15px; line-height: 24px; }
+  </style>
+</head>
+<body>
+  <div class="panels">
+    <section class="panel">
+      <h2>Settings list</h2>
+      <label class="ds-switch"><span class="ds-switch__label">Wi-Fi</span><input class="ds-switch__input" type="checkbox" role="switch" checked></label>
+      <label class="ds-switch"><span class="ds-switch__label">Bluetooth</span><input class="ds-switch__input" type="checkbox" role="switch"></label>
+      <label class="ds-switch"><span class="ds-switch__label">Join known networks automatically</span><input class="ds-switch__input" type="checkbox" role="switch" disabled></label>
+      <label class="ds-switch"><span class="ds-switch__label">Personal hotspot</span><input class="ds-switch__input" type="checkbox" role="switch" checked disabled></label>
+      <label class="ds-switch"><span class="ds-switch__label">Send me a weekly summary of activity on the projects I follow</span><input class="ds-switch__input" type="checkbox" role="switch"></label>
+    </section>
+    <section class="panel">
+      <h2>Table row, label off</h2>
+      <div class="row"><span id="row-1">Weekly report emails</span><label class="ds-switch"><input class="ds-switch__input" type="checkbox" role="switch" aria-labelledby="row-1" checked></label></div>
+      <div class="row"><span id="row-2">Comment notifications</span><label class="ds-switch"><input class="ds-switch__input" type="checkbox" role="switch" aria-labelledby="row-2"></label></div>
+    </section>
+    <section class="panel" data-theme="dark">
+      <h2>Dark</h2>
+      <label class="ds-switch"><span class="ds-switch__label">Wi-Fi</span><input class="ds-switch__input" type="checkbox" role="switch" checked></label>
+      <label class="ds-switch"><span class="ds-switch__label">Bluetooth</span><input class="ds-switch__input" type="checkbox" role="switch"></label>
+      <label class="ds-switch"><span class="ds-switch__label">Personal hotspot</span><input class="ds-switch__input" type="checkbox" role="switch" disabled></label>
+    </section>
+  </div>
+</body>
+</html>
