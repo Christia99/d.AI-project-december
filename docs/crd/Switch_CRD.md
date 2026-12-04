@@ -1,7 +1,7 @@
 ---
 id: switch
 name: Switch
-version: 0.2.1
+version: 0.3.0
 format: 2
 lifecycle: active
 tier: core
@@ -9,7 +9,7 @@ composition: basic
 category: forms
 status:
   requirements: complete
-  design_specs: in_progress
+  design_specs: complete
   implementation: not_started
   docs_guidance: in_progress
 figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2010-505
