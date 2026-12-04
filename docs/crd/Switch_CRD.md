@@ -1,15 +1,15 @@
 ---
 id: switch
 name: Switch
-version: 0.1.0
+version: 0.2.0
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: basic
 category: forms
 status:
-  requirements: in_progress
-  design_specs: not_started
+  requirements: complete
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
 figma:
@@ -43,6 +43,7 @@ Turns one setting on or off, and the change applies straight away, with no Save 
 - An option submitted later with a form: Checkbox
 - One choice from a set: Radio
 - Telling the person a save failed: Toast
+- A description under the label: Field
 
 ## Anatomy
 
@@ -116,13 +117,15 @@ Turns one setting on or off, and the change applies straight away, with no Save 
 - Truncating the label: it would hide what the setting does.
 - The track centred on a wrapped label: it drifts away from the words it controls.
 - Fading under reduced motion: a jump matches Checkbox and needs nothing extra designed.
+- State marks in the track (the concept's I and O): the thumb's position already shows the
+  state, and white marks on a light track fail contrast.
+- The concept's pressed-in track, gradient thumb edge and grey-on-grey fills: no tokens exist for
+  them, and they fail non-text contrast.
 
 ## Open questions
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Does a description under the label belong to Switch, or to a Field around it? | Designer | Before design starts | Open |
-| Does the thumb need a token of its own, or does an existing one do the job? | Designer | During design | Open |
 
 ## Notes
 
@@ -146,6 +149,16 @@ in the starter's example repo.
   changes a setting.
 * 2026-12-04: F4, so it feels fast; saving and failure belong to the consumer (atom versus
   consumer).
+* 2026-12-04: The designer delegated the calls below to Claude's recommendations.
+* 2026-12-04: A description under the label belongs to Field, so Switch stays a single control,
+  like Checkbox.
+* 2026-12-04: Colours come from the control set shared with Checkbox, so the two read as one
+  family. The off track takes Checkbox's unchecked colours.
+* 2026-12-04: The off thumb gets new Component-tier tokens in the control set: controls carry
+  too many states for Semantic (token conventions § Which tier, step 2).
+* 2026-12-04: The thumb keeps the concept's raised look, through the system's small elevation,
+  and its size relative to the track.
+* 2026-12-04: Off-scale concept sizes snap to the nearest scale step, as Checkbox's did.
 
 ---
 
