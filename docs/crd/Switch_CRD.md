@@ -1,7 +1,7 @@
 ---
 id: switch
 name: Switch
-version: 0.3.0
+version: 0.4.0
 format: 2
 lifecycle: active
 tier: core
@@ -11,7 +11,7 @@ status:
   requirements: complete
   design_specs: complete
   implementation: not_started
-  docs_guidance: in_progress
+  docs_guidance: complete
 figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2010-505
 docs_site:
 related_crds:
@@ -194,7 +194,15 @@ layer inside an instance. B2's slide is built in code.
 
 **Patterns:**
 
+- Settings list: stack switches at the full width of their container, so the tracks line up
+  at the end (F6).
+- A setting that depends on another: disable it while the other is off (F9).
+- Table row or card header: turn the label off, and let the row name the setting.
+
 **Content:**
+
+- Name the setting, not the action: "Email notifications", not "Turn on email notifications".
+  The switch already shows on or off.
 
 ## Gotchas
 
