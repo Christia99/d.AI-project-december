@@ -1,7 +1,7 @@
 ---
 id: switch
 name: Switch
-version: 0.2.0
+version: 0.2.1
 format: 2
 lifecycle: active
 tier: core
@@ -12,7 +12,7 @@ status:
   design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2010-505
 docs_site:
 related_crds:
   dependency: []
@@ -132,6 +132,9 @@ Turns one setting on or off, and the change applies straight away, with no Save 
 Precedent: the [Checkbox CRD](https://github.com/masofon/pluto-ds/blob/main/docs/crd/Checkbox_CRD.md),
 in the starter's example repo.
 
+Figma's motion frames crossfade the off and on variants, because the Figma API can't animate a
+layer inside an instance. B2's slide is built in code.
+
 ---
 
 # 2 · Design specifications
@@ -140,6 +143,10 @@ in the starter's example repo.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| value | Variant | off | off, on | |
+| state | Variant | default | default, hover, pressed, focus, disabled | Only disabled is a code prop; the rest are interaction states |
+| Show label | Boolean | true | | |
+| Label | Text | Switch label | | |
 
 ## Design decisions
 
