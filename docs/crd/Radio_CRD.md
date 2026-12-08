@@ -1,18 +1,18 @@
 ---
 id: radio
 name: Radio
-version: 0.1.0
+version: 0.1.1
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: basic
 category: forms
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2022-359
 docs_site:
 related_crds:
   dependency: []
@@ -104,6 +104,9 @@ Picks one option from a small set, where seeing every option helps people decide
 - A circle-only click target: a smaller target, and clicking the label would do nothing.
 - Fading the indicator in: growing reads as filling the circle.
 - Truncating the label: it would hide part of the option people choose between.
+- The success tokens for selected: they mean "it worked", and Radio would change with them.
+- Violet hover on an unselected radio: it would flash violet, then turn green on click.
+- A size token for the indicator: it needs an off-scale value, and padding scales with the circle.
 
 ## Open questions
 
@@ -126,6 +129,10 @@ starter's example repo.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| size | Variant | default | default, large | F8 |
+| value | Variant | unselected | unselected, selected | F1 |
+| state | Variant | default | default, hover, pressed, focus, disabled | Only disabled is a code prop; the rest are interaction states |
+| Label | Text | Radio label | | The label's text |
 
 ## Design decisions
 
@@ -133,6 +140,17 @@ starter's example repo.
   readable.
 * 2026-12-08: F8 overrules Checkbox and Switch's single size: the large size is for prominent
   choices, such as a plan or a delivery option.
+* 2026-12-08: The selected radio is a coloured ring with the indicator inside, following the
+  designer's concept, rather than a filled circle like Checkbox's checked box.
+* 2026-12-08: Selected is green, not the violet Checkbox and Switch use: the designer's brand
+  colour for choices. Claude recommended violet, so the form controls read alike.
+* 2026-12-08: New Component tokens, in the shared `control` set: `selected` for the ring and
+  indicator in every state, and `unselected` hover and pressed, so hovering previews the
+  selected colour. They alias the green ramp rather than the concept's exact green, which fails
+  non-text contrast in Light.
+* 2026-12-08: The indicator's size comes from padding inside the circle, not its own size token,
+  so it scales with the size. It's a little larger than the concept's half-circle.
+* 2026-12-08: The large size grows the circle and the label together.
 
 ---
 
