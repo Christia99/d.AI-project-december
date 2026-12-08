@@ -1,18 +1,18 @@
 ---
 id: radio-group
 name: Radio group
-version: 0.1.0
+version: 0.1.1
 format: 2
-lifecycle: requested
+lifecycle: active
 tier: core
 composition: composite
 category: forms
 status:
   requirements: in_progress
-  design_specs: not_started
+  design_specs: in_progress
   implementation: not_started
   docs_guidance: in_progress
-figma:
+figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2027-206
 docs_site:
 related_crds:
   dependency: [radio]
@@ -110,6 +110,8 @@ Asks one question in a form and collects one answer from a small set of options.
 - A coloured bar beside a group with an error: an extra part and token, with no evidenced need.
 - Always one option selected: it forces a default where none is fair.
 - Announcing the error message as it appears: noisy when several groups show errors at once.
+- A fixed set of radios with a show property each: it caps the number of options.
+- The warning icon for the error message: it also means caution, which isn't an error.
 
 ## Open questions
 
@@ -118,7 +120,8 @@ Asks one question in a form and collects one answer from a small set of options.
 
 ## Notes
 
-Hover, pressed and focus belong to each option: see the Radio CRD. Moving between options with
+Hover, pressed and focus belong to each option: see the Radio CRD. In Figma the options sit in
+a slot, which can't apply I1 or I2: designers set size and disabled on each Radio instance. Moving between options with
 the arrow keys is a general keyboard convention, so it isn't restated here.
 
 ---
@@ -129,11 +132,26 @@ the arrow keys is a general keyboard convention, so it isn't restated here.
 
 | Property | Type | Default | Options | Description |
 |---|---|---|---|---|
+| size | Variant | default | default, large | F7 |
+| state | Variant | default | default, error, disabled | S1–S3 |
+| Group label | Text | Group label | | The question |
+| Optional | Boolean | false | | Adds "(optional)" (C1) |
+| Show description | Boolean | true | | F5 |
+| Description | Text | Description | | |
+| Error message | Text | Error message | | Shown in the error state |
+| Options | Slot | Three Radios | Radio | F1, F6 |
 
 ## Design decisions
 
 * 2026-12-08: The group owns its description, error message and optional marker, unlike the
   example repo's Checkbox, which leaves them to a Field: this system has no Field yet.
+* 2026-12-08: The designer delegated the design calls below to Claude's recommendations, with no
+  concept sketch.
+* 2026-12-08: The group label is weightier than the options' labels and grows with the size, so
+  the question reads first.
+* 2026-12-08: The error icon is the one described for errors, not the warning icon.
+* 2026-12-08: The options are a slot of Radio instances, so a group can hold any number of them.
+* 2026-12-08: No new tokens: the text colours and Radio's tokens cover every part.
 
 ---
 
