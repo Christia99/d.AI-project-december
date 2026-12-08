@@ -16,8 +16,8 @@ figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2010-505
 docs_site:
 related_crds:
   dependency: []
-  precedent: []
-last_updated: 2026-12-04
+  precedent: [radio]
+last_updated: 2026-12-08
 ---
 
 # CRD: Switch
