@@ -15,7 +15,7 @@ status:
 figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2022-359
 docs_site:
 related_crds:
-  dependency: []
+  dependency: [radio-group]
   precedent: [switch]
 last_updated: 2026-12-08
 ---
