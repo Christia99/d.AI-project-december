@@ -1,17 +1,17 @@
 ---
 id: radio
 name: Radio
-version: 0.2.0
+version: 0.3.0
 format: 2
 lifecycle: active
 tier: core
 composition: basic
 category: forms
 status:
-  requirements: in_progress
+  requirements: complete
   design_specs: complete
   implementation: not_started
-  docs_guidance: in_progress
+  docs_guidance: complete
 figma: https://www.figma.com/design/uLgeOTM7sj67wDOddePghU/?node-id=2022-359
 docs_site:
 related_crds:
@@ -112,7 +112,6 @@ Picks one option from a small set, where seeing every option helps people decide
 
 | Question | Owner | By | Status |
 |---|---|---|---|
-| Who writes the Radio group CRD, which Radio can't be used without (Notes)? | Designer | Before Radio's development starts | Open |
 
 ## Notes
 
@@ -151,6 +150,8 @@ starter's example repo.
 * 2026-12-08: The indicator's size comes from padding inside the circle, not its own size token,
   so it scales with the size. It's a little larger than the concept's half-circle.
 * 2026-12-08: The large size grows the circle and the label together.
+* 2026-12-08: The designer writes the Radio group CRD next. Radio's development waits for it
+  (Notes).
 
 ---
 
@@ -179,7 +180,19 @@ starter's example repo.
 **Patterns:**
 
 - Use the large size for prominent choices, such as a plan or a delivery option.
+- Stack the options one per line, so the circles line up and the list is easy to scan.
+- Show an option that can't be chosen right now as disabled, rather than hiding it, so the list
+  doesn't shift and people know it exists (F9).
 
 **Content:**
 
+- Name the option, and keep the options parallel in shape: "Standard delivery", "Express
+  delivery".
+- Make the options exclusive, so every answer fits exactly one of them.
+- When none of the options may apply, offer a "None" option. A selected radio can't be
+  unselected (F3).
+
 ## Gotchas
+
+- Figma doesn't stop two radios being selected. Set the value on each instance yourself.
+- Set the radio's width, or make it fill its container. With hug, a long label can't wrap (F6).
